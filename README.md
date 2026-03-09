@@ -89,6 +89,7 @@ Additional detailed guides are available in the `MarkDownDocuments/` folder:
 - [CPP20.md](MarkDownDocuments/CPP20.md) - C++20 revolutionary features
 - [CPP23.md](MarkDownDocuments/CPP23.md) - C++23 latest additions
 - [EventDrivenProgramming.md](MarkDownDocuments/EventDrivenProgramming.md) - Event-driven architecture
+- [LlamaCpp.md](MarkDownDocuments/LlamaCpp.md) - Local LLM inference with llama.cpp
 - [MultiThreadedMicroservices.md](MarkDownDocuments/MultiThreadedMicroservices.md) - Microservices patterns
 - [Protobuf.md](MarkDownDocuments/Protobuf.md) - Protocol Buffers integration
 - [Pybind11.md](MarkDownDocuments/Pybind11.md) - Python bindings
@@ -599,6 +600,7 @@ ModernCppExamples/
 ├── MarkDownDocuments/        # Detailed documentation
 │   ├── CPP20.md
 │   ├── EventDrivenProgramming.md
+│   ├── LlamaCpp.md
 │   ├── MultiThreadedMicroservices.md
 │   ├── Protobuf.md
 │   ├── Pybind11.md
@@ -678,6 +680,7 @@ Most examples have no external dependencies. Optional dependencies for specific 
 
 - **Boost.Asio**: [AsioAndModernCppConcurrency.cpp](src/AsioAndModernCppConcurrency.cpp), [AsioMultipleContexts.cpp](src/AsioMultipleContexts.cpp)
 - **Eigen**: [EigenSensorFusion.cpp](src/EigenSensorFusion.cpp)
+- **llama.cpp**: [LlamaCpp.md](MarkDownDocuments/LlamaCpp.md)
 - **nlohmann/json**: [NlohmannJsonExample.cpp](src/NlohmannJsonExample.cpp)
 - **Protocol Buffers**: [ProtobufExample.cpp](src/ProtobufExample.cpp)
 - **pybind11**: [Pybind11Example.cpp](src/Pybind11Example.cpp)

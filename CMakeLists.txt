@@ -92,6 +92,7 @@ set(EXECUTABLES
     CreatingCApiFromCpp
     PerfectForwardingAndRequires
     VariadicTemplateRecursion
+    LlamaCppExample
     
     # NOTE: C++20 modules (TemplatedCameraModules) require special compilation:
     # Modules are not yet fully supported by CMake's standard add_executable
@@ -164,6 +165,17 @@ foreach(EXECUTABLE ${EXECUTABLES})
         message(WARNING "Source file not found: src/${EXECUTABLE}.cpp")
     endif()
 endforeach()
+
+# Configure LlamaCppExample HTTP mode based on optional dependencies.
+if(TARGET LlamaCppExample)
+    if(CURL_FOUND AND nlohmann_json_FOUND)
+        target_link_libraries(LlamaCppExample PRIVATE CURL::libcurl nlohmann_json::nlohmann_json)
+        target_compile_definitions(LlamaCppExample PRIVATE LLAMA_EXAMPLE_ENABLE_HTTP)
+        message(STATUS "LlamaCppExample: HTTP mode enabled (CURL + nlohmann_json)")
+    else()
+        message(STATUS "LlamaCppExample: fallback mode enabled (missing CURL or nlohmann_json)")
+    endif()
+endif()
 
 # Build ProtobufExample if Protobuf is available
 if(Protobuf_FOUND)
